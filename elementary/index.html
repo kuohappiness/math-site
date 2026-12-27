@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>白板家教：國小數學</title>
+<meta name="claude:search" content="有素面和活潑兩種外觀，活潑版每過一課亮一盞燈籠、送一則笑話，單元全過猜燈謎。國小數學互動教學，照康軒版排，四年級上學期第一到第十單元、四年級下學期、五年級上學期第一到第十單元、五年級下學期第一到第十單元、六年級上學期第一到第九單元、六年級下學期：一億以內的數、整數的乘法和除法、角度和量角器、公里、多位小數、因數和倍數、擴分約分通分、多邊形與扇形、三角形、小數、整數四則、分數、統計圖、多位數乘除、四邊形、概數、異分母分數、線對稱、平均、面積、柱體錐體和球、速率應用、柱體體積與表面積、基準量與比較量、雞兔與和差問題、圓形圖、數量規律、等值分數、周長與面積、時間計算、立方公分、體積、容積、表面積、折線圖、百分率、公噸和公頃、分數和小數除法、比、圓、速率、比例尺。貓教練一步一步提問，白板上的圖可以拉動，也可以在格子上點出答案，分基礎和進階。答錯會退回前一步補練並記錄，考前複習可以依題數或時間安排題目。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#1b2322);--ink:light-dark(#2c3a39,#dfe5e1);--dim:light-dark(#64716f,#9aa8a4);--line:light-dark(#d9dcd6,#36423f);--soft:light-dark(#f1f1ec,#232d2b);--act:light-dark(#4a6663,#3d5552);--onact:light-dark(#fff,#edf2ef);--edge:light-dark(#8a9d99,#6f8783);--bad:light-dark(#a8594d,#c08a80);--ok:light-dark(#5b8570,#7ba38e);--head:light-dark(#4a6663,#263634);
+--a:light-dark(#b3695d,#b98379);--b:light-dark(#6a8aa6,#7f9cb5);--c:light-dark(#c2a45c,#bfa56a);--hit:light-dark(#f0e8d0,#3f3d30);--board:light-dark(#fff,#202a28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}:root[data-mode=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0}h2{font-size:20px;font-weight:900;line-height:1.4}ul{padding-left:1.3em}small{color:var(--dim);font-size:15px;display:block}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--edge);outline-offset:2px}
+[hidden]{display:none!important}
+header{background:var(--head);color:#fff;padding:12px max(16px,calc(50vw - 570px)) 16px;z-index:3}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+header h1{font-size:15px;font-weight:700;color:#d8dccf}#left{font-weight:700;margin-left:auto;text-align:right;font-variant-numeric:tabular-nums}
+#prob{font-size:clamp(21px,2.6vw,28px);font-weight:700;line-height:1.45}
+#prob.long{font-size:clamp(19px,2vw,22px);line-height:1.55;max-width:44em}
+/* 題目重點：顏色之外，底線的樣子也不一樣 */
+.mn,.mw{font-weight:900}.mn{white-space:nowrap;color:#ffe08a;border-bottom:3px solid #ffe08a}.mw{color:#ffd3c6;border-bottom:3px dotted #ffd3c6}.mq{color:#c6e8ff;border-bottom:4px double #c6e8ff}
+#prob:has(.mn,.mw,.mq){line-height:1.75}#mkey{display:flex;gap:16px;font-size:14px;line-height:1.5;margin-top:8px}#mkey span{border-bottom-width:3px}
+#back,#mode{border:1.5px solid #ffffff80;background:none;color:#fff;border-radius:10px;min-height:44px;padding:6px 16px;font-size:15px;flex:none}
+main{max-width:1172px;margin:auto;padding:20px 16px 48px}
+.go,.line{border:0;background:var(--act);color:var(--onact);font-weight:700;border-radius:10px;min-height:48px;padding:10px 20px}
+.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
+.two{display:flex;flex-wrap:wrap;gap:10px}
+/* 首頁 */
+#grades,#chaps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#chaps{margin-bottom:18px}
+#grades .chip{font-size:20px;font-weight:700;min-height:56px;flex:1 1 160px}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+article{border:1.5px solid var(--line);background:var(--board);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:space-between}
+article p{color:var(--dim);margin-bottom:6px;font-size:16px}article .go,article .line{flex:1;padding-inline:10px}
+.th{height:160px;display:grid;place-items:center;margin-bottom:6px}.th svg{height:160px;width:100%;display:block}
+#more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px}
+#more>div{background:var(--soft);border-radius:12px;padding:18px;display:grid;gap:10px;align-content:space-between;justify-items:start}
+#sync{margin-top:16px}
+/* 上課 */
+#steps{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px;font-size:15px;color:var(--dim)}#steps:empty{display:none}
+#steps span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;box-shadow:inset 0 0 0 2px var(--dim)}
+#steps .d::before{background:var(--ok);box-shadow:none}#steps .n{color:var(--ink);font-weight:700}#steps .n::before{background:var(--c);box-shadow:inset 0 0 0 2px var(--ink)}
+#grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+#board{background:var(--board);border:8px solid light-dark(#d3d8d3,#35423f);border-radius:12px;padding:14px;position:sticky;top:12px}
+#cap{font-weight:700;min-height:1.65em}#eq{font-size:clamp(21px,2.6vw,28px);font-weight:900;margin-top:8px;line-height:1.5;overflow-wrap:anywhere}#eq:empty{display:none}
+#pic svg{display:block;width:100%;max-height:min(48vh,380px);margin:6px 0;user-select:none;-webkit-user-select:none}#pic.none{height:clamp(40px,16vh,150px)}
+#pic text,.th text{fill:var(--ink);font-weight:700}
+#pic [data-k]{cursor:pointer;touch-action:manipulation}#pic [data-k]:focus-visible{outline:3px solid var(--edge)}
+.calc{display:grid;gap:12px;font-size:clamp(23px,3vw,32px);font-weight:700;text-align:center;padding:18px 0;line-height:1.5}.calc b{font-weight:900;background:var(--hit);border-bottom:3px solid var(--a);padding:2px 6px;border-radius:4px 4px 0 0}.th .calc{font-size:24px;padding:0;gap:8px}
+.drag{display:flex;gap:10px;align-items:center}.drag input{flex:1;height:48px;accent-color:var(--a)}.drag button{width:52px;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:none;font-weight:700;font-size:22px}
+#coach{display:grid;gap:12px}.top{display:flex;gap:12px;align-items:center}.top svg{width:66px;flex:none}
+#log{display:grid;gap:10px}
+.say,.me{border-radius:14px;padding:10px 14px;white-space:pre-line;animation:in .25s both}@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.say{background:var(--soft);border-top-left-radius:3px}.say.no{box-shadow:inset 0 0 0 1.5px var(--bad)}.say.ok{box-shadow:inset 0 0 0 1.5px var(--ok)}
+.say.step{background:var(--hit);font-weight:700}
+.me{justify-self:end;background:var(--act);color:var(--onact);border-top-right-radius:3px;font-weight:500}
+#ask{display:grid;gap:8px}#ask.short{grid-template-columns:repeat(2,minmax(0,1fr))}#ask .go{justify-self:start}.opt{text-align:start;border:1.5px solid var(--edge);background:var(--bg);border-radius:10px;min-height:50px;padding:9px 14px}.opt:hover{border-color:var(--act);background:var(--soft)}
+form{display:grid;gap:10px}.fld{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-weight:700}
+form input{width:5.4em;min-height:50px;border:1.5px solid var(--edge);border-radius:10px;background:var(--board);padding:6px 10px;font-size:22px;font-weight:700;text-align:center}form input:focus{outline:3px solid var(--c);outline-offset:0}
+.frin{display:grid;justify-items:center}.frin input,.fld .w{width:3.2em;min-height:46px}.frin i{width:100%;border-top:2.5px solid;margin:5px 0}
+.tip{font-size:15px;color:var(--dim)}.tip:empty{display:none}.tip.hey{color:var(--bad);font-weight:700}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.pad button{min-height:48px;border:1.5px solid var(--line);background:var(--board);border-radius:10px;font-size:21px;font-weight:700;padding:0}.pad button:active{background:var(--hit)}
+#help{display:flex;flex-wrap:wrap;gap:8px}#help .lead{border-color:var(--c);background:var(--hit);font-weight:700}#help button{border:1.5px solid var(--line);background:none;border-radius:10px;min-height:44px;padding:6px 14px;font-size:15px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.86em;padding:0 3px}.fr i{border-top:1.6px solid}.fr>span{padding:0 3px}:is(.mn,.mw,.mq):has(.fr){padding-bottom:9px}#prob:has(.mn .fr,.mw .fr,.mq .fr){line-height:1.95}
+/* 複習 */
+#review{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:900;padding:0;margin-bottom:8px}fieldset div{display:flex;flex-wrap:wrap;gap:8px}fieldset div+div{margin-top:10px}#f-les{display:block}
+.chip{border:1.5px solid var(--line);background:none;border-radius:10px;min-height:46px;padding:6px 14px}.chip[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:var(--act);font-weight:700}
+#plan{background:var(--soft);border-radius:12px;padding:18px;display:grid;gap:12px}#p-sum{font-size:21px}
+#p-list{list-style:none;padding:0;display:grid;gap:8px;font-size:15px}#p-list li{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 3em;gap:10px;align-items:center}#p-list b{text-align:right}.bar i{display:block;height:12px;background:var(--b);border-radius:3px}
+#p-note:empty{display:none}
+/* 錯題與結果 */
+#book{display:grid;gap:28px}.bh{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:10px}.bh .go{flex:none}.rec{padding:10px 0;border-bottom:1px solid var(--line)}
+#end{display:grid;gap:14px;max-width:640px;margin:0 auto 0 0}.big{font-size:clamp(26px,4vw,36px);font-weight:900;line-height:1.25}
+@media(min-width:761px) and (min-height:600px){.work header{position:sticky;top:0}.work #board{top:calc(var(--hh,0px) + 12px)}.work #pic svg{max-height:min(42vh,360px)}}
+/* 手機：題目固定在上面，作答區固定在下面，中間是圖和對話。數字用畫面上的按鍵，不會跳出鍵盤 */
+@media(max-width:760px){
+#review{grid-template-columns:minmax(0,1fr);gap:18px}main{padding-top:14px}
+.work #back{min-height:40px;padding:4px 12px}.work #mode,.work #steps{display:none}
+.work header{padding-block:6px 10px}.work .hd{min-height:40px}
+.work #prob{font-size:20px;line-height:1.4}.work #prob.long{font-size:17.5px;line-height:1.45}.work #prob:has(.mn,.mw,.mq){line-height:1.65}.work #prob:has(.mn .fr,.mw .fr,.mq .fr){line-height:1.95}#mkey{font-size:13px;margin-top:5px}
+#work,#grid,#coach{display:flex;flex-direction:column;gap:10px}#grid,#coach{display:contents}
+#board{position:static;padding:8px 10px;border-width:5px}#pic svg{max-height:32vh}#pic.none{height:0}#cap{font-size:16px;min-height:0}.calc{padding:8px 0;gap:6px}
+.top svg{width:44px}.top small,.top h2{display:inline;font-size:15px}.top{gap:8px}
+#help{order:1}#ask{order:2}}
+@media(max-width:760px) and (min-height:560px){
+.work header{position:sticky;top:0}
+.work main{padding-bottom:0}#work{min-height:calc(100vh - 150px)}#log{flex:1;align-content:start}
+#ask{position:sticky;bottom:0;background:var(--bg);margin:0 -16px;padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:1.5px solid var(--line);z-index:2}
+form{gap:8px}form input{min-height:44px}.frin input,.fld .w{min-height:38px;font-size:19px;padding:2px}.frin i{margin:3px 0}.pad button{min-height:44px}#ask .go{min-height:46px}#ask>.go{justify-self:stretch}}
+@media(max-width:480px){body:not(.work) .hd{flex-wrap:wrap;gap:4px 10px}#grades .chip{font-size:18px;flex-basis:130px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+/* 活潑版：版面不變，換顏色和圓角，上面多一排燈籠 */
+body.fun{--bg:light-dark(#fff1ea,#2a1f38);--ink:light-dark(#43284a,#f7e9ee);--dim:light-dark(#7a5a78,#c9adc6);--line:light-dark(#f2cdbf,#54406a);--soft:light-dark(#fff,#392b4b);--act:light-dark(#c8412f,#c94c36);--onact:#fff;--edge:light-dark(#cf7a66,#a386bb);--bad:light-dark(#b0640f,#efb45e);--ok:light-dark(#2f8070,#74c2b0);--head:#5a2f66;--hit:light-dark(#ffe19a,#5d4636);--board:light-dark(#fff,#33264a)}
+#stage{display:none;width:100%;height:clamp(96px,17vw,170px);background:linear-gradient(#5a2f66,#e2705c)}.fun #stage{display:block}.fun.work #stage{height:clamp(46px,9vw,84px);background:linear-gradient(#5a2f66,#8d4668)}
+.fun :is(.go,.line,.opt,.chip){border-radius:20px}.fun :is(article,#board,#more>div,#plan){border-radius:22px}.fun #board{border-color:light-dark(#f2cdbf,#54406a)}.fun .top svg{width:96px}
+.hop{animation:hop .5s}@keyframes hop{40%{transform:translateY(-10px) rotate(-4deg)}}
+.gift{background:var(--hit);border-radius:22px;padding:18px 20px;display:grid;gap:14px;font-size:19px}.gift .q{font-weight:900;font-size:22px;line-height:1.5}.gift .tag{justify-self:start;background:var(--head);color:#fff;border-radius:99px;padding:4px 18px;font-size:20px}.gift p:empty{display:none}.gift .opt{padding-inline:18px;font-weight:700}.gift .opt:disabled{opacity:.6}.gift .yes{background:var(--act);color:var(--onact)}
+#look{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+@media(max-width:760px){.fun .top svg{width:56px}.fun #work{min-height:calc(100vh - 200px)}}
+</style><link rel="stylesheet" href="../google.css"><link rel="preload" as="script" href="core.js"><link rel="preload" as="script" href="boards.js"><link rel="preload" as="script" href="boards4b.js"><link rel="preload" as="script" href="boards4a.js"><link rel="preload" as="script" href="g4h.js"><link rel="preload" as="script" href="g4i.js"><link rel="preload" as="script" href="g4j.js"><link rel="preload" as="script" href="boards6.js"><link rel="preload" as="script" href="g4a.js"><link rel="preload" as="script" href="g4c.js"><link rel="preload" as="script" href="g4b.js"><link rel="preload" as="script" href="g4d.js"><link rel="preload" as="script" href="g4e.js"><link rel="preload" as="script" href="g4f.js"><link rel="preload" as="script" href="g4g.js"><link rel="preload" as="script" href="g5d.js"><link rel="preload" as="script" href="g5e.js"><link rel="preload" as="script" href="g5a.js"><link rel="preload" as="script" href="g5b.js"><link rel="preload" as="script" href="g5c.js"><link rel="preload" as="script" href="g6a.js"><link rel="preload" as="script" href="g6b.js"><link rel="preload" as="script" href="g6c.js"><link rel="preload" as="script" href="g6d.js"><link rel="preload" as="script" href="boards5b.js"><link rel="preload" as="script" href="g5f.js"><link rel="preload" as="script" href="g5g.js"><link rel="preload" as="script" href="g5h.js"><link rel="preload" as="script" href="g5i.js"><link rel="preload" as="script" href="boards6b.js"><link rel="preload" as="script" href="g6b1.js"><link rel="preload" as="script" href="g6b2.js"><link rel="preload" as="script" href="g6b3.js"><link rel="preload" as="script" href="g6b4.js"><link rel="preload" as="script" href="g6b5.js"><link rel="preload" as="script" href="g6b6.js"><link rel="preload" as="script" href="guide4.js"><link rel="preload" as="script" href="guide5.js"><link rel="preload" as="script" href="jokes.js"><link rel="preload" as="script" href="fun.js"><link rel="preload" as="script" href="fun6.js"><link rel="preload" as="script" href="jokes5b.js"><link rel="preload" as="script" href="fun6b.js"><link rel="preload" as="script" href="fun4a.js"><link rel="preload" as="script" href="app.js"></head><body>
+<svg id="stage" role="img" aria-label="燈籠"></svg>
+<header><div class="hd"><h1 id="src">國小數學</h1><span id="left"></span><button id="mode" type="button">換深底</button><button id="back" type="button" hidden>回首頁</button></div><p id="prob"></p><p id="mkey" hidden><span class="mn">已知的數</span><span class="mw">關鍵字</span><span class="mq">要找的</span></p></header>
+<main>
+<section id="home"><div id="acct"></div><div id="grades" role="group" aria-label="選年級"></div><div id="look" role="group" aria-label="選外觀"></div><div id="chaps" role="group" aria-label="選單元"></div><div id="cards"></div>
+<div id="more"><div><div><h2>考前複習</h2><p>告訴我你有幾分鐘，我來安排今天的題目。也可以自己選範圍和題數。</p></div><button class="go" id="to-review" type="button">安排複習</button></div>
+<div><div><h2>錯題紀錄</h2><p id="weak"></p></div><button class="line" id="to-book" type="button">看錯題</button></div></div>
+<small id="sync" hidden></small></section>
+<section id="review" hidden><div>
+<fieldset><legend>範圍</legend><div id="f-chap"></div><div id="f-les"></div></fieldset><fieldset><legend>難度</legend><div id="f-lv"></div></fieldset><fieldset><legend>出題方式</legend><div id="f-src"></div></fieldset><fieldset><legend>份量</legend><div id="f-by"></div><div id="f-n"></div></fieldset></div>
+<div id="plan"><h2 id="p-sum"></h2><p id="p-note"></p><ul id="p-list"></ul><button class="go" id="p-go" type="button">開始</button></div></section>
+<section id="book" hidden></section>
+<section id="work" hidden><div id="steps"></div><div id="grid">
+<section id="board" aria-label="白板"><p id="cap"></p><div id="pic"></div><div id="eq" aria-live="polite"></div></section>
+<section id="coach" aria-label="教練"><div class="top"><svg id="cat" viewBox="0 0 100 100" aria-hidden="true"><path d="M16 50L17 10l26 18zM84 50l-1-40-26 18z" fill="#cfa06a" stroke="#26282d" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 34l1-13 11 9zM78 34l-1-13-11 9z" fill="#f4a9a0"/><ellipse cx="50" cy="56" rx="38" ry="34" fill="#dcb482" stroke="#26282d" stroke-width="2.5"/><ellipse cx="50" cy="69" rx="19" ry="14" fill="#fff3df"/><path d="M14 43q36-20 72 0l-1 8q-35-18-70 0z" fill="#a9665b" stroke="#26282d" stroke-width="2"/><circle cx="35" cy="57" r="5"/><circle cx="65" cy="57" r="5"/><circle cx="37" cy="55" r="1.6" fill="#fff"/><circle cx="67" cy="55" r="1.6" fill="#fff"/><path d="M46 64h8l-4 5z" fill="#c5604f"/><path d="M50 69q-6 8-11 2M50 69q6 8 11 2M12 62l15 3M12 72l15-2M88 62l-15 3M88 72l-15-2" fill="none" stroke="#26282d" stroke-width="2" stroke-linecap="round"/></svg><div><h2 id="name"></h2> <small id="pos"></small></div></div>
+<div id="log" aria-live="polite"></div><div id="ask"></div><div id="help"></div></section></div></section>
+<section id="end" hidden></section>
+</main>
+<script>window.SITE={"id": "elementary", "label": "國小數學　白板家教", "keys": ["elem-math-v1*"], "scripts": ["core.js", "boards.js", "boards4b.js", "boards4a.js", "g4h.js", "g4i.js", "g4j.js", "boards6.js", "g4a.js", "g4c.js", "g4b.js", "g4d.js", "g4e.js", "g4f.js", "g4g.js", "g5d.js", "g5e.js", "g5a.js", "g5b.js", "g5c.js", "g6a.js", "g6b.js", "g6c.js", "g6d.js", "boards5b.js", "g5f.js", "g5g.js", "g5h.js", "g5i.js", "boards6b.js", "g6b1.js", "g6b2.js", "g6b3.js", "g6b4.js", "g6b5.js", "g6b6.js", "guide4.js", "guide5.js", "jokes.js", "fun.js", "fun6.js", "jokes5b.js", "fun6b.js", "fun4a.js", "app.js"], "links": [["../", "選國小／國中"]]}</script>
+<script src="../config.js"></script><script src="../google.js"></script></body></html>

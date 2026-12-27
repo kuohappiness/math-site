@@ -13,12 +13,15 @@ const cloud=u=>JSON.parse(store['mathRecords/'+u].v.data),sleep=ms=>new Promise(
   const login=async p=>{await p.click('.gate .go:enabled');await p.waitForSelector('#gate',{state:'hidden'})};
   const saved=p=>p.waitForSelector('.acct-s[data-s=cloud]',{state:'attached'});
   const wrong=async p=>{await p.click('#cards .go');await p.click('#help button:last-child')};       // 開第一課，按「我不會」
+  // 國小版：開第一課，跳過一步一步的提問，答錯一題
+  const wrongE=async p=>{const k=n(await D(p));await p.click('#cards .go');for(let i=0;i<8&&n(await D(p))===k;i++){await p.evaluate(()=>{const s=[...document.querySelectorAll('#ask button,#help button')].find(x=>x.textContent.includes('直接回答')),o=document.querySelector('#ask .opt'),f=document.querySelector('#ask input');
+    if(s)s.click();else if(o)o.click();else if(f){document.querySelectorAll('#ask input').forEach(x=>x.value='9999');f.closest('form').requestSubmit()}});await sleep(80)}};
   const D=p=>p.evaluate(()=>window.GW.snapshot());
   const n=d=>Object.values(d.sk).reduce((s,x)=>s+x.n,0);
 
   const p=await device('a');await p.goto(U);await p.waitForSelector('.gate .go:enabled');assert(!await p.isVisible('.pick'));if(shots)await p.screenshot({path:shots+'/1-登入.png'});
   await login(p);assert(await p.isVisible('.pick'));if(shots)await p.screenshot({path:shots+'/2-選版本.png'});
-  await p.click('.pick a');await saved(p);assert(!await p.isVisible('#gate'));console.log('ok 登入一次，進國中版不用再登入');
+  await p.click('.pick a[href="junior/"]');await saved(p);assert(!await p.isVisible('#gate'));console.log('ok 登入一次，進國中版不用再登入');
   assert(!store['mathRecords/a']);await wrong(p);await saved(p);await sleep(300);assert.equal(n(cloud('a').junior),1);console.log('ok 答題後存到帳號');
   await p.click('#back');if(shots)await p.screenshot({path:shots+'/3-國中首頁.png'});
 
@@ -50,4 +53,12 @@ const cloud=u=>JSON.parse(store['mathRecords/'+u].v.data),sleep=ms=>new Promise(
   await e.evaluate(()=>document.querySelector('#to-review').click());await e.evaluate(()=>{const c=t=>[...document.querySelectorAll('#review .chip')].find(b=>b.textContent===t).click();c('自己選題數');c('5 題');document.querySelector('#p-go').click()});
   for(let i=0;i<60&&await e.evaluate(()=>document.querySelector('#end').hidden);i++)await e.evaluate(()=>(document.querySelector('#ask>.go')||document.querySelector('#help button:last-child')).click());
   assert(!await e.evaluate(()=>document.querySelector('#end').hidden));await sleep(800);assert(await e.isVisible('#end'));console.log('ok 結果畫面不會被存檔打斷');
+  // 國小版：從首頁進去，和國中共用登入，紀錄各自分開
+  const s=await device('a'),ja=JSON.stringify(cloud('a').junior);await s.goto(U);await login(s);await s.click('.pick a[href="elementary/"]');await saved(s);assert(!await s.isVisible('#gate'));assert.equal(await s.locator('#grades button').count(),6);
+  assert.equal(n(await D(s)),0);await wrongE(s);await sleep(500);assert.equal(n(cloud('a').elementary),1);assert.equal(JSON.stringify(cloud('a').junior),ja);console.log('ok 國小版存檔，國中那份不受影響');
+  await s.click('#back');if(shots)await s.screenshot({path:shots+'/6-國小首頁.png'});
+  const s2=await device('a',{viewport:{width:390,height:844}});await s2.goto(U+'elementary/');await login(s2);await saved(s2);await sleep(200);assert.equal(n(await D(s2)),1);if(shots)await s2.screenshot({path:shots+'/7-國小手機.png'});
+  await s2.click('#chaps button:nth-child(2)');await wrongE(s2);await sleep(500);assert.equal(n(cloud('a').elementary),2);assert.equal(n(await D(s)),2);
+  await s.click('#look button:nth-child(2)');await sleep(500);assert(await s2.evaluate(()=>window.GW.snapshot().fun.look4===1));const w2=writes;await sleep(600);assert.equal(writes,w2);console.log('ok 國小版兩台裝置合併，外觀同步，沒有互相一直寫');
+  await s.click('.acct button');await s.waitForSelector('.gate .go:enabled');await s.evaluate(()=>localStorage.setItem('__next','b'));await login(s);await sleep(300);assert.equal(n(await D(s)),0);console.log('ok 國小版換帳號，紀錄不會混在一起');
   assert.deepEqual(errs,[]);await b.close();srv.close()})().catch(e=>{console.error(e);process.exit(1)});
