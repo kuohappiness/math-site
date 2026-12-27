@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<title>數學學習網</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="google.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#1b2322);--ink:light-dark(#2c3a39,#dfe5e1);--dim:light-dark(#64716f,#9aa8a4);--line:light-dark(#d9dcd6,#36423f);--act:light-dark(#4a6663,#3d5552);--onact:light-dark(#fff,#edf2ef);--edge:light-dark(#8a9d99,#6f8783);--bad:light-dark(#a8594d,#c08a80);--head:light-dark(#4a6663,#263634);--board:light-dark(#fff,#202a28);--soft:light-dark(#f1f1ec,#232d2b)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+header{background:var(--head);color:#fff;padding:22px max(16px,calc(50vw - 370px))}header h1{margin:0;font-size:24px;font-weight:900}
+main{max-width:772px;margin:auto;padding:20px 16px 48px}
+button{font:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--edge);outline-offset:2px}
+.go{border:0;background:var(--act);color:var(--onact);font-weight:700;border-radius:10px;min-height:48px;padding:10px 20px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.pick>*{border:1.5px solid var(--line);background:var(--board);border-radius:12px;padding:22px;color:inherit;text-decoration:none}
+.pick a:hover{border-color:var(--act)}.pick h2{margin:0 0 4px;font-size:22px}.pick p{margin:0;color:var(--dim)}
+</style></head><body>
+<header><h1>數學學習網</h1></header>
+<main><div id="acct"></div>
+<div class="pick">
+<div><h2>國小數學</h2><p>準備中</p></div>
+<a href="junior/"><h2>國中數學</h2><p>白板家教，一上到三下</p></a>
+</div></main>
+<script>window.SITE={label:'國小、國中數學'}</script>
+<script src="config.js"></script><script src="google.js"></script>
+</body></html>
