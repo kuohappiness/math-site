@@ -25,13 +25,15 @@ header h1{font-size:15px;font-weight:700;color:#d8dccf}#left{font-weight:700;mar
 .mn,.mw{font-weight:900}.mn{white-space:nowrap;color:#ffe08a;border-bottom:3px solid #ffe08a}.mw{color:#ffd3c6;border-bottom:3px dotted #ffd3c6}.mq{color:#c6e8ff;border-bottom:4px double #c6e8ff}
 #prob:has(.mn,.mw,.mq){line-height:1.75}#mkey{display:flex;gap:16px;font-size:14px;line-height:1.5;margin-top:8px}#mkey span{border-bottom-width:3px}
 #back,#mode{border:1.5px solid #ffffff80;background:none;color:#fff;border-radius:10px;min-height:44px;padding:6px 16px;font-size:15px;flex:none}
+/* 外觀切換：兩顆連在一起，和「換淺底」並排 */
+#look{display:flex;flex:none}#look .chip{border-color:#ffffff80;color:#fff;border-radius:10px 0 0 10px;min-height:44px;padding:6px 14px;font-size:15px}#look .chip+.chip{border-left:0;border-radius:0 10px 10px 0}#look .chip[aria-pressed=true]{background:#fff;color:#2c3a39}
 main{max-width:1172px;margin:auto;padding:20px 16px 48px}
 .go,.line{border:0;background:var(--act);color:var(--onact);font-weight:700;border-radius:10px;min-height:48px;padding:10px 20px}
 .line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--edge)}
 .two{display:flex;flex-wrap:wrap;gap:10px}
 /* 首頁 */
-#grades,#chaps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}#chaps{margin-bottom:18px}
-#grades .chip{font-size:20px;font-weight:700;min-height:56px;flex:1 1 160px}
+#grades{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:12px}#chaps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+#grades .chip{font-size:20px;font-weight:700;min-height:56px;padding-inline:4px}
 #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
 article{border:1.5px solid var(--line);background:var(--board);border-radius:12px;padding:16px;display:grid;gap:6px;align-content:space-between}
 article p{color:var(--dim);margin-bottom:6px;font-size:16px}article .go,article .line{flex:1;padding-inline:10px}
@@ -91,7 +93,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:900;padding:0;mar
 .work main{padding-bottom:0}#work{min-height:calc(100vh - 150px)}#log{flex:1;align-content:start}
 #ask{position:sticky;bottom:0;background:var(--bg);margin:0 -16px;padding:10px 16px max(10px,env(safe-area-inset-bottom));border-top:1.5px solid var(--line);z-index:2}
 form{gap:8px}form input{min-height:44px}.frin input,.fld .w{min-height:38px;font-size:19px;padding:2px}.frin i{margin:3px 0}.pad button{min-height:44px}#ask .go{min-height:46px}#ask>.go{justify-self:stretch}}
-@media(max-width:480px){body:not(.work) .hd{flex-wrap:wrap;gap:4px 10px}#grades .chip{font-size:18px;flex-basis:130px;padding-inline:8px}}
+@media(max-width:480px){#left:empty{display:none}body:not(.work) .hd{flex-wrap:wrap;gap:4px 6px}#look{margin-left:auto}#look .chip,#mode{padding-inline:9px}#look .chip{padding-inline:8px}#grades{gap:6px}#grades .chip{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 /* 活潑版：版面不變，換顏色和圓角，上面多一排燈籠 */
 body.fun{--bg:light-dark(#fff1ea,#2a1f38);--ink:light-dark(#43284a,#f7e9ee);--dim:light-dark(#7a5a78,#c9adc6);--line:light-dark(#f2cdbf,#54406a);--soft:light-dark(#fff,#392b4b);--act:light-dark(#c8412f,#c94c36);--onact:#fff;--edge:light-dark(#cf7a66,#a386bb);--bad:light-dark(#b0640f,#efb45e);--ok:light-dark(#2f8070,#74c2b0);--head:#5a2f66;--hit:light-dark(#ffe19a,#5d4636);--board:light-dark(#fff,#33264a)}
@@ -99,13 +101,12 @@ body.fun{--bg:light-dark(#fff1ea,#2a1f38);--ink:light-dark(#43284a,#f7e9ee);--di
 .fun :is(.go,.line,.opt,.chip){border-radius:20px}.fun :is(article,#board,#more>div,#plan){border-radius:22px}.fun #board{border-color:light-dark(#f2cdbf,#54406a)}.fun .top svg{width:96px}
 .hop{animation:hop .5s}@keyframes hop{40%{transform:translateY(-10px) rotate(-4deg)}}
 .gift{background:var(--hit);border-radius:22px;padding:18px 20px;display:grid;gap:14px;font-size:19px}.gift .q{font-weight:900;font-size:22px;line-height:1.5}.gift .tag{justify-self:start;background:var(--head);color:#fff;border-radius:99px;padding:4px 18px;font-size:20px}.gift p:empty{display:none}.gift .opt{padding-inline:18px;font-weight:700}.gift .opt:disabled{opacity:.6}.gift .yes{background:var(--act);color:var(--onact)}
-#look{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
 @media(max-width:760px){.fun .top svg{width:56px}.fun #work{min-height:calc(100vh - 200px)}}
 </style><link rel="stylesheet" href="../google.css"><link rel="preload" as="script" href="core.js"><link rel="preload" as="script" href="boards.js"><link rel="preload" as="script" href="boards4b.js"><link rel="preload" as="script" href="boards4a.js"><link rel="preload" as="script" href="g4h.js"><link rel="preload" as="script" href="g4i.js"><link rel="preload" as="script" href="g4j.js"><link rel="preload" as="script" href="boards6.js"><link rel="preload" as="script" href="g4a.js"><link rel="preload" as="script" href="g4c.js"><link rel="preload" as="script" href="g4b.js"><link rel="preload" as="script" href="g4d.js"><link rel="preload" as="script" href="g4e.js"><link rel="preload" as="script" href="g4f.js"><link rel="preload" as="script" href="g4g.js"><link rel="preload" as="script" href="g5d.js"><link rel="preload" as="script" href="g5e.js"><link rel="preload" as="script" href="g5a.js"><link rel="preload" as="script" href="g5b.js"><link rel="preload" as="script" href="g5c.js"><link rel="preload" as="script" href="g6a.js"><link rel="preload" as="script" href="g6b.js"><link rel="preload" as="script" href="g6c.js"><link rel="preload" as="script" href="g6d.js"><link rel="preload" as="script" href="boards5b.js"><link rel="preload" as="script" href="g5f.js"><link rel="preload" as="script" href="g5g.js"><link rel="preload" as="script" href="g5h.js"><link rel="preload" as="script" href="g5i.js"><link rel="preload" as="script" href="boards6b.js"><link rel="preload" as="script" href="g6b1.js"><link rel="preload" as="script" href="g6b2.js"><link rel="preload" as="script" href="g6b3.js"><link rel="preload" as="script" href="g6b4.js"><link rel="preload" as="script" href="g6b5.js"><link rel="preload" as="script" href="g6b6.js"><link rel="preload" as="script" href="guide4.js"><link rel="preload" as="script" href="guide5.js"><link rel="preload" as="script" href="jokes.js"><link rel="preload" as="script" href="fun.js"><link rel="preload" as="script" href="fun6.js"><link rel="preload" as="script" href="jokes5b.js"><link rel="preload" as="script" href="fun6b.js"><link rel="preload" as="script" href="fun4a.js"><link rel="preload" as="script" href="app.js"></head><body>
 <svg id="stage" role="img" aria-label="燈籠"></svg>
-<header><div class="hd"><h1 id="src">國小數學</h1><span id="left"></span><button id="mode" type="button">換深底</button><button id="back" type="button" hidden>回首頁</button></div><p id="prob"></p><p id="mkey" hidden><span class="mn">已知的數</span><span class="mw">關鍵字</span><span class="mq">要找的</span></p></header>
+<header><div class="hd"><h1 id="src">國小數學</h1><span id="left"></span><div id="look" role="group" aria-label="選外觀"></div><button id="mode" type="button">換深底</button><button id="back" type="button" hidden>回首頁</button></div><p id="prob"></p><p id="mkey" hidden><span class="mn">已知的數</span><span class="mw">關鍵字</span><span class="mq">要找的</span></p></header>
 <main>
-<section id="home"><div id="acct"></div><div id="grades" role="group" aria-label="選年級"></div><div id="look" role="group" aria-label="選外觀"></div><div id="chaps" role="group" aria-label="選單元"></div><div id="cards"></div>
+<section id="home"><div id="acct"></div><div id="grades" role="group" aria-label="選年級"></div><div id="chaps" role="group" aria-label="選單元"></div><div id="cards"></div>
 <div id="more"><div><div><h2>考前複習</h2><p>告訴我你有幾分鐘，我來安排今天的題目。也可以自己選範圍和題數。</p></div><button class="go" id="to-review" type="button">安排複習</button></div>
 <div><div><h2>錯題紀錄</h2><p id="weak"></p></div><button class="line" id="to-book" type="button">看錯題</button></div></div>
 <small id="sync" hidden></small></section>

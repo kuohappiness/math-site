@@ -36,7 +36,7 @@ addEventListener('resize', () => dress());
 
 /* ---- 共用畫面 ---- */
 let st = { v: 'home' }, clock;
-const show = v => { for (const i of ['home', 'review', 'book', 'work', 'end']) $(i).hidden = i !== v; document.body.classList.toggle('work', v === 'work'); $('back').hidden = v === 'home'; clearInterval(clock); $('left').textContent = ''; };
+const show = v => { for (const i of ['home', 'review', 'book', 'work', 'end']) $(i).hidden = i !== v; document.body.classList.toggle('work', v === 'work'); $('back').hidden = v === 'home'; $('look').hidden = v !== 'home'; clearInterval(clock); $('left').textContent = ''; };
 /* 題目：mark 是要不要標出重點（已知的數、關鍵字、要找的） */
 const head = (a, b, mark) => { const P = $('prob'), m = mark && marks(b); $('src').textContent = a; P.classList.toggle('long', plain(b).length > 30); $('mkey').hidden = !m; if (!m) return put(P, b);
   P.replaceChildren(); let w = null; m.forEach(s => { if (s.q && !w) { w = el('span', 'mq'); P.append(w); } if (!s.q) w = null; (w || P).append(s.k ? el('span', 'm' + s.k, s.t) : put(document.createDocumentFragment(), s.t)); });
@@ -64,7 +64,7 @@ const setCh = c => { if (c === ch) return; ch = c; F.les = inCh(c); try { localS
 function home() {
   st = { v: 'home' }; show('home'); head('國小數學　康軒版', uName(ch)); dress();
   const chip = (box, items, on, go) => $(box).replaceChildren(...items.map(([v, x], i) => { const b = el('button', 'chip', x); b.type = 'button'; b.setAttribute('aria-pressed', on(v)); b.onclick = () => { go(v); home(); $(box).children[i].focus({ preventScroll: true }); }; return b; }));
-  chip('grades', Object.entries(GR).sort((a, b) => a[0] < b[0] ? -1 : 1), g => g === book1(ch), g => { if (g !== book1(ch)) setCh(UNITS.find(u => book1(u[0]) === g)[0]); });
+  chip('grades', Object.entries(GR).sort((a, b) => a[0] < b[0] ? -1 : 1).map(([g, x]) => [g, x[0] + x[3]]), g => g === book1(ch), g => { if (g !== book1(ch)) setCh(UNITS.find(u => book1(u[0]) === g)[0]); });
   chip('look', [[0, '素面版'], [1, '活潑版']], v => +isFun() === v, v => { D.fun['look' + book1(ch)] = v; save(); });
   chip('chaps', units().map(([id, n]) => [id, `${uNo(id)} ${n}`]), c => c === ch, setCh);
   $('cards').replaceChildren(...LESSONS.filter(l => l.ch === ch).map((l, i) => { const c = el('article'), t = el('div'), th = el('div', 'th'); th.innerHTML = BOARDS[l.thumb.t](l.thumb);
