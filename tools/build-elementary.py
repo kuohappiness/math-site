@@ -11,7 +11,7 @@ block = ''.join(f'<script src="{t}"></script>' for t in tags)
 assert html.count(block) == 1
 site = {'id': 'elementary', 'label': '國小數學　白板家教', 'keys': ['elem-math-v1*'], 'scripts': tags, 'links': [['../', '選國小／國中']]}
 html = html.replace(block, f'<script>window.SITE={json.dumps(site, ensure_ascii=False)}</script>\n<script src="../config.js"></script><script src="../google.js"></script>')
-for a, b in (('</style></head>', '</style><link rel="stylesheet" href="../google.css">' + ''.join(f'<link rel="preload" as="script" href="{t}">' for t in tags) + '</head>'),
+for a, b in (('</style></head>', '</style><link rel="icon" href="../icon/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../icon/favicon.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon/apple-touch-icon.png"><link rel="stylesheet" href="../google.css">' + ''.join(f'<link rel="preload" as="script" href="{t}">' for t in tags) + '</head>'),
              ('<section id="home">', '<section id="home"><div id="acct"></div>'),
              ('<small id="sync">紀錄存在這台裝置</small>', '<small id="sync" hidden></small>')):
     assert html.count(a) == 1, a
