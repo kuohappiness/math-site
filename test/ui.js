@@ -61,4 +61,10 @@ const cloud=u=>JSON.parse(store['mathRecords/'+u].v.data),sleep=ms=>new Promise(
   await s2.click('#chaps button:nth-child(2)');await wrongE(s2);await sleep(500);assert.equal(n(cloud('a').elementary),2);assert.equal(n(await D(s)),2);
   await s.click('#look button:nth-child(2)');await sleep(500);assert(await s2.evaluate(()=>window.GW.snapshot().fun.look4===1));const w2=writes;await sleep(600);assert.equal(writes,w2);console.log('ok 國小版兩台裝置合併，外觀同步，沒有互相一直寫');
   await s.click('.acct button');await s.waitForSelector('.gate .go:enabled');await s.evaluate(()=>localStorage.setItem('__next','b'));await login(s);await sleep(300);assert.equal(n(await D(s)),0);console.log('ok 國小版換帳號，紀錄不會混在一起');
+  // 關鍵字搜尋：找得到、打得開；每個觀念都能從搜尋結果直接上到那一步
+  for(const[dir,q]of[['junior/','畢氏定理'],['elementary/','圓周長']]){const f=await device('b');await f.goto(U+dir);await login(f);await f.waitForSelector('#cards .go');
+    await f.fill('.sb input',q);await f.waitForSelector('.sb-h');assert((await f.textContent('.sb-h b')).includes(q));if(shots)await f.screenshot({path:`${shots}/8-搜尋-${dir.slice(0,-1)}.png`});
+    await f.click('.sb-k button:last-child');const want=await f.textContent('.sb-h b');await f.click('.sb-h');assert.equal((await f.textContent('#prob')).replace(/\s/g,''),want.replace(/\s/g,''));
+    assert.deepEqual(await f.evaluate(()=>LESSONS.flatMap(l=>['base','adv'].flatMap(v=>l[v].filter(k=>{FIND.step(l.id,v,k);return document.getElementById('name').textContent!==SK[k].name})))),[])}
+  console.log('ok 關鍵字搜尋');
   assert.deepEqual(errs,[]);await b.close();srv.close()})().catch(e=>{console.error(e);process.exit(1)});

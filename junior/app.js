@@ -280,6 +280,10 @@ $('back').onclick = home; $('to-review').onclick = review; $('to-book').onclick 
 
 const boot = d => { if (d?.v === 'work' && d.q) { st = d; paint(1); } else if (d?.v === 'review') review(); else if (d?.v === 'book') book(); else if (d?.v === 'prog') prog(); else home(); };
 const h = window.claude?.hot; h?.snapshot?.(() => JSON.parse(JSON.stringify(st))); h?.ready ? h.ready(boot) : boot(h?.data);
+/* 搜尋結果要打開的地方，由 ../search-board.js 使用。每一步都要答對、最後要驗收，所以從中間開始上也不會提早過關 */
+{ const go = (id, lv, k) => { start(id, lv); const i = les()[lv].indexOf(k); if (i >= 0) { st.pos = i; st.taught = false; st.exam = 0; next(); } };
+  const card = id => { const l = LESSONS.find(l => l.id === id); setCh(l.at); home(); const c = $('cards').children[LESSONS.filter(x => x.at === l.at).indexOf(l)]; c.scrollIntoView({ block: 'center' }); c.querySelector('.go').focus({ preventScroll: true }); };
+  window.FIND = { card, step: go }; }
 /* 網站版的存檔接口，由 ../google.js 使用。
    同一個觀念或同一天，取做得比較多的那一筆；一樣多時用固定規則選，兩台裝置才會得到相同結果 */
 { const more = (a, b) => !a ? b : !b ? a : a.n !== b.n ? (a.n > b.n ? a : b) : str(a) >= str(b) ? a : b;

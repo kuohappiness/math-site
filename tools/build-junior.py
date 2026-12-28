@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """把白板家教的原始檔轉成網站版的 junior/。用法：python3 tools/build-junior.py <原始檔資料夾>
-原始檔和 claude.ai 版共用；這裡只換掉 app.js 最後面的存檔段落，並改成登入後才載入程式。"""
+原始檔和 claude.ai 版共用；這裡只換掉 app.js 最後面的存檔段落、加上搜尋，並改成登入後才載入程式。"""
 import json, pathlib, re, shutil, sys
 if len(sys.argv) != 2: sys.exit(__doc__)
 src, out = pathlib.Path(sys.argv[1]), pathlib.Path(__file__).resolve().parent.parent / 'junior'
@@ -9,7 +9,7 @@ tags = re.findall(r'<script src="([\w.]+)"></script>', html)
 assert tags and tags[-1] == 'app.js'
 block = ''.join(f'<script src="{t}"></script>' for t in tags)
 assert html.count(block) == 1
-site = {'id': 'junior', 'label': '國中數學　白板家教', 'keys': ['quadratic-4-1-v1*'], 'scripts': tags, 'links': [['../', '選國小／國中']]}
+site = {'id': 'junior', 'label': '國中數學　白板家教', 'keys': ['quadratic-4-1-v1*'], 'scripts': tags + ['../search.js', '../search-board.js'], 'links': [['../', '選國小／國中']]}
 html = html.replace(block, f'<script>window.SITE={json.dumps(site, ensure_ascii=False)}</script>\n<script src="../config.js"></script><script src="../google.js"></script>')
 for a, b in (('</style></head>', '</style><link rel="icon" href="../icon/favicon-32.png" sizes="32x32" type="image/png"><link rel="icon" href="../icon/favicon.svg" sizes="any" type="image/svg+xml"><link rel="apple-touch-icon" href="../icon/apple-touch-icon.png"><link rel="stylesheet" href="../google.css"></head>'),
              ('<section id="home">', '<section id="home"><div id="acct"></div>'),
@@ -18,7 +18,11 @@ for a, b in (('</style></head>', '</style><link rel="icon" href="../icon/favicon
     html = html.replace(a, b)
 start = "(async () => { try {\n  const [db, user] = await Promise.all([window.claude?.use?.('db')"
 assert app.count(start) == 1 and app.rstrip().endswith("})();\n}")
-hook = r'''/* 網站版的存檔接口，由 ../google.js 使用。
+hook = r'''/* 搜尋結果要打開的地方，由 ../search-board.js 使用。每一步都要答對、最後要驗收，所以從中間開始上也不會提早過關 */
+{ const go = (id, lv, k) => { start(id, lv); const i = les()[lv].indexOf(k); if (i >= 0) { st.pos = i; st.taught = false; st.exam = 0; next(); } };
+  const card = id => { const l = LESSONS.find(l => l.id === id); setCh(l.at); home(); const c = $('cards').children[LESSONS.filter(x => x.at === l.at).indexOf(l)]; c.scrollIntoView({ block: 'center' }); c.querySelector('.go').focus({ preventScroll: true }); };
+  window.FIND = { card, step: go }; }
+/* 網站版的存檔接口，由 ../google.js 使用。
    同一個觀念或同一天，取做得比較多的那一筆；一樣多時用固定規則選，兩台裝置才會得到相同結果 */
 { const more = (a, b) => !a ? b : !b ? a : a.n !== b.n ? (a.n > b.n ? a : b) : str(a) >= str(b) ? a : b;
   const str = o => JSON.stringify(o, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.keys(v).sort().map(k => [k, v[k]])) : v);

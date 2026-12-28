@@ -8,6 +8,7 @@
 | `junior/` | 國中版（白板家教）。由 `tools/build-junior.py` 產生，不要直接改 |
 | `elementary/` | 國小版（白板家教，四上到六下）。由 `tools/build-elementary.py` 產生，不要直接改 |
 | `google.js`、`google.css` | 登入畫面、帳號列、雲端存檔，兩版共用。新的一版要提供什麼，寫在 `google.js` 開頭 |
+| `search.js`、`search-board.js` | 首頁的關鍵字搜尋，兩版共用，由 `tools/build-*.py` 加進頁面。內容直接取自課程資料，新增課程不用另外設定；題目不比對答案和解說 |
 | `icon/` | 瀏覽器分頁和手機主畫面的小圖示（「數」，Noto Serif TC Black，和地理、國文 APP 同字體） |
 | `config.js` | Firebase 網頁設定，本來就是公開的 |
 | `firestore-math.rules` | 要加進 Firestore 的一段規則。Firebase 專案和其他學習網共用，只能加這一段，不要整份覆蓋 |
